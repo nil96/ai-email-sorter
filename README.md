@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Email Sorter
 
-## Getting Started
+An intelligent email management application that uses AI to automatically categorize and summarize your Gmail emails.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- 🔐 Google OAuth authentication with Gmail access
+- 🤖 AI-powered email categorization using OpenAI
+- 📧 Automatic email summarization
+- 🗂️ Custom category management
+- 📦 Bulk email operations (delete, unsubscribe)
+- 🔄 Real-time email processing
+- 🗃️ Archive processed emails in Gmail
+
+## Tech Stack
+
+- **Frontend**: Next.js 14 + TypeScript + Tailwind CSS
+- **Database**: Supabase PostgreSQL + pgvector
+- **Authentication**: Supabase Auth with Google OAuth
+- **AI**: OpenAI GPT-4 + Embeddings
+- **Email**: Gmail API
+- **Deployment**: Vercel
+
+## Quick Start
+
+1. Follow setup instructions in `SETUP.md`
+2. Install dependencies: `npm install`
+3. Update environment variables in `.env.local`
+4. Run development server: `npm run dev`
+5. Open [http://localhost:3000](http://localhost:3000)
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   └── emails/          # Email API endpoints
+│   ├── auth/                # Authentication pages
+│   ├── dashboard/           # Main dashboard
+│   └── login/               # Login page
+├── lib/
+│   ├── gmail.ts             # Gmail API client
+│   ├── supabase.ts          # Supabase client
+│   └── supabase-server.ts   # Server-side Supabase
+└── components/              # React components (to be built)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Development Status
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+✅ **Step 1 Complete**: Foundation + OAuth + Supabase + Gmail API
+- Next.js project with TypeScript
+- Supabase database with vector support
+- Google OAuth with Gmail scopes
+- Gmail API integration
+- Basic dashboard and email fetching
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+🔄 **Next Steps**:
+- Step 2: AI Integration + Complete UI
+- Step 3: Email Processing Pipeline + Bulk Actions  
+- Step 4: Deployment + Final Testing
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
